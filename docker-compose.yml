@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: geoagri-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build:
+      context: ./geo-agri-backend
+    container_name: geoagri-api
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    environment:
+      - PORT=5000           # on ne redéfinit PAS MONGO_URI ici (il vient de .env)
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./geo-agri-app
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-/api}
+    container_name: geoagri-web
+    depends_on:
+      - api
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

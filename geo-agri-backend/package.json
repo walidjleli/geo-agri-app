@@ -1,0 +1,27 @@
+{
+  "name": "geo-agri-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "rag:index": "node scripts/rag_index.js",
+  "seed": "node scripts/seed_points.js",
+  "seed:reset": "node scripts/seed_points.js --reset",
+  "seed:index": "node scripts/seed_points.js --reset && node scripts/rag_index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^5.23.0"
+  }
+}
